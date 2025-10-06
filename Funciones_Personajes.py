@@ -1,0 +1,437 @@
+from Funciones_Generales import *
+import os
+from utn_fra.datasets import (
+    lista_nombre_heroes_pp, lista_alias_pp,
+    lista_razas_pp, lista_generos_pp,
+    lista_poderes_pp, lista_inteligencias_pp,
+    lista_velocidades_pp
+ )
+
+def crear_matriz_de_personajes() -> list:
+    """Crea una matriz de personajes a partir de listas predefinidas.
+
+    Returns:
+        list: Matriz principal de personajes.
+    """
+    
+    matriz_personajes = []
+    cantidad_personajes = len(lista_nombre_heroes_pp)
+    # Se toman los datos de cada lista y se agrupan en una 
+    # sublista por personaje y se agrega a la matriz principal.
+    for i in range(cantidad_personajes):
+        personaje = [
+            lista_nombre_heroes_pp[i],
+            lista_alias_pp[i],
+            lista_razas_pp[i],
+            lista_generos_pp[i],
+            lista_poderes_pp[i],
+            lista_inteligencias_pp[i],
+            lista_velocidades_pp[i]
+        ]
+        matriz_personajes.append(personaje)
+
+    return matriz_personajes
+
+def agregar_personaje(matriz: list) -> bool:
+    """Agrega un nuevo personaje a la matriz de personajes.
+
+    Args:
+        matriz (list): Matriz principal de personajes.
+
+    """
+    print("Ingrese los datos del nuevo personaje:")
+    
+    
+    nuevo_personaje = ingresar_informacion_personaje(matriz)
+    
+    tamanio_inicial = len(matriz)
+    matriz.append(nuevo_personaje)
+    if tamanio_inicial == len(matriz):
+        print("Error: No se pudo agregar el personaje.")
+        return False
+    else:
+        print("Personaje agregado exitosamente.")
+        return True
+    
+def ingresar_informacion_personaje(matriz : list) -> list:
+    """Solicita al usuario que ingrese información para un nuevo personaje.
+    Args:
+        matriz (list): Matriz principal de personajes.
+
+    Returns:
+        list: Lista con la información del nuevo personaje.
+    """
+    # Solicitar y validar cada dato del personaje
+    limpiar_pantalla()
+    print("Ingrese la información del nuevo personaje:")
+    nombre_heroe = ingreso_string("Nombre del héroe: ","Error: El nombre no puede estar vacío ni exceder los 50 caracteres.", 1, 50)
+    alias = ingreso_string("Alias: ","Error: El alias no puede estar vacío ni exceder los 30 caracteres.", 1, 30)
+    raza = ingreso_de_informacion_especifica(matriz, 2, "Ingrese la raza: ", "Error: Raza no válida.")
+    genero = ingreso_de_informacion_especifica(matriz, 3, "Ingrese el género: ", "Error: Género no válido.")
+    poder = ingreso_entero("Ingrese el poder (1-100): ","Error: Debe ingresar un número entre 1 y 100.", 1, 100)
+    inteligencia = ingreso_entero("Ingrese el inteligencia (1-100): ","Error: Debe ingresar un número entre 1 y 100.", 1, 100)
+    velocidad = ingreso_entero("Ingrese el velocidad (1-100): ","Error: Debe ingresar un número entre 1 y 100.", 1, 100)
+    
+    return [nombre_heroe, alias, raza, genero, poder, inteligencia, velocidad]
+    
+def ingreso_de_informacion_especifica(matriz: list, indice: int, mensaje: str, mensaje_error: str) -> str:
+    """Solicita al usuario que ingrese una raza y la valida.
+
+    Args:
+        matriz (list): Matriz principal de personajes.
+        indice (int): Índice de la columna que contiene la información buscada.
+        mensaje (str): Mensaje que se muestra al usuario para solicitar el ingreso.
+        mensaje_error (str): Mensaje que se muestra en caso de error.
+
+    Returns:
+        str: Raza ingresada y validada.
+    """
+    limpiar_pantalla()
+    lista = conseguir_cadena_unicas(matriz, indice)
+    print("Opciones disponibles:")
+    for elemento in lista:
+        print(f"- {elemento}")
+    cadena = validar_lista_lowercase(lista, mensaje, mensaje_error)
+    
+    return cadena
+def validar_lista_lowercase(lista: list, mensaje: str, mensaje_error: str) -> str:
+    """Valida si un dato está en una lista, ignorando mayúsculas y minúsculas.
+
+    Args:
+        lista (list): Lista de elementos válidos.
+        dato (str): Dato a validar.
+        mensaje_error (str): Mensaje que se muestra en caso de error.
+
+    Returns:
+        str: Dato validado que está en la lista.
+    """
+    cadena = input(mensaje)
+    is_ok = True
+    while is_ok:
+        cadena = encotrar_string_lowercase(lista, cadena, mensaje_error)
+        if cadena == "":
+            print(mensaje_error)
+            cadena = input("Reingrese: ")
+        else:
+            is_ok = False
+    return cadena
+
+def encotrar_string_lowercase(lista: list, cadena: str, mensaje_error: str) -> str:
+    """Valida si una cadena está vacía y la convierte a minúsculas.
+
+    Args:
+        lista (list): Lista de elementos válidos.
+        cadena (str): Cadena a validar.
+        mensaje_error (str): Mensaje que se muestra en caso de error.
+
+    Returns:
+        str: Cadena validada que está en la lista o cadena vacía si no se encuentra.
+    """
+    for i in range(len(lista)):
+        if lista[i].lower() == cadena.lower():
+            return lista[i]
+    return ""
+
+
+def conseguir_cadena_unicas(matriz: list, columna: int) -> list:
+    """Obtiene una lista de cadenas únicas de una columna específica en la matriz.
+
+    Args:
+        matriz (list): Matriz principal de personajes.
+        columna (int): Índice de la columna de la cual se extraerán las cadenas.
+
+    Returns:
+        list: Lista de cadenas únicas.
+    """
+    cadenas_unicas = []
+    for fila in matriz:
+        valor = fila[columna]
+        if valor not in cadenas_unicas:
+            cadenas_unicas.append(valor)
+    return cadenas_unicas
+
+def mostrar_personajes(matriz: list) -> bool:
+    """Muestra la matriz de personajes en un formato legible.
+
+    Args:
+        matriz (list): Matriz principal de personajes.
+    Returns:
+        bool: True si la matriz se mostró correctamente, False si estaba vacía.
+    """
+    if len(matriz) == 0:
+        print("La matriz está vacía.")
+        return False
+    
+    for personaje in matriz:
+        mostrar_personaje(personaje)
+    return True
+        
+def mostrar_personaje(personaje: list) -> None:
+    """Muestra la información de un personaje en un formato legible.
+
+    Args:
+        personaje (list): Lista con la información del personaje.
+    """
+    print(f"Nombre del héroe: {personaje[0]}")
+    print(f"Alias: {personaje[1]}")
+    print(f"Raza: {personaje[2]}")
+    print(f"Género: {personaje[3]}")
+    print(f"Poder: {personaje[4]}")
+    print(f"Inteligencia: {personaje[5]}")
+    print(f"Velocidad: {personaje[6]}")
+    print("-" * 40)
+def contar_personajes(matriz_personajes: list) -> int:
+    """
+    Cuenta la cantidad de personajes cargados en la matriz.
+
+    Args:
+        matriz_personajes (list): Matriz principal de personajes.
+
+    Returns:
+        int: Cantidad total de personajes.
+    """
+    if len(matriz_personajes) == 0:
+        print(" No hay personajes cargados en la matriz.")
+        return 0
+    else:
+        cantidad = len(matriz_personajes)
+        print(f" La cantidad de personajes es: {cantidad}")
+        return cantidad
+def mostrar_y_contar_no_humanos(matriz_personajes: list) -> int:
+    """
+    Muestra y cuenta los personajes cuya raza no sea 'Human'
+    ni contenga la palabra 'Human' dentro de su raza compuesta.
+
+    Args:
+        matriz_personajes (list): Matriz principal de personajes.
+
+    Returns:
+        int: Cantidad de personajes no sean human, ni compuestos de human.
+    """
+    if len(matriz_personajes) == 0:
+        print("No hay personajes cargados en la matriz.")
+        return 0
+
+    contador_no_humanos = 0
+    print("\n Personajes NO humanos:")
+    print("-----------------")
+
+    for personaje in matriz_personajes:
+        raza = personaje[2]  
+        if "human" not in raza.lower():
+            contador_no_humanos += 1
+            print(f"Nombre: {personaje[0]} | Raza: {personaje[2]}")
+
+    print("-----------------")
+    print(f"Total de personajes NO humanos: {contador_no_humanos}")
+    return contador_no_humanos
+def mostrar_y_contar_humanos(matriz_personajes: list) -> int:
+    """
+    Muestra y cuenta los personajes cuya raza sea 'Human'
+    o contenga la palabra 'Human' dentro de su raza compuesta.
+
+    Args:
+        matriz_personajes (list): Matriz principal de personajes.
+
+    Returns:
+        int: Cantidad de personajes human o compuestos.
+    """
+    if len(matriz_personajes) == 0:
+        print(" No hay personajes cargados en la matriz.")
+        return 0
+
+    contador_humanos = 0
+    print("\n Personajes NO humanos:")
+    print("-----------------")
+
+    for personaje in matriz_personajes:
+        raza = personaje[2] 
+        if "human" in raza.lower():
+            contador_humanos += 1
+            print(f"Nombre: {personaje[0]} | Raza: {personaje[2]}")
+
+    print("-----------------")
+    print(f"Total de personajes humanos: {contador_humanos}")
+    return contador_humanos
+
+def mostrar_quince_caracteres(matriz_peronajes: list) -> None:
+    """Muestra los primeros 15 caracteres de cada cadena en la matriz.
+
+    Args:
+        matriz (list): Matriz principal de personajes.
+    """
+    for fila in matriz_peronajes:
+        mostrar_personaje_quince_caracteres(fila)
+        
+
+def mostrar_personaje_quince_caracteres(personaje: list) -> None:
+    """Muestra los primeros 15 caracteres de cada atributo de un personaje.
+
+    Args:
+        personaje (list): Lista que representa un personaje.
+    """
+    data = ""
+    for i in range(len(personaje)):
+        data += str(personaje[i]) + ","
+    print (data[:15] + "...")
+
+def mostrar_info_saiyan(matriz_personajes:list )-> list:
+    """Muestra la información de los Saiyans.
+
+    Args:
+        matriz (list): Matriz principal de personajes.
+    """
+    
+    
+    matriz_personajes = filtrar_matrices_general(matriz_personajes, 2, "Saiyan")
+    
+
+    for personaje in matriz_personajes:
+        if personaje[2] == "Saiyan":
+            mostrar_personaje(personaje)
+    
+            
+def mostrar_personajes_con_mas_poder(matriz_personajes: list) -> None:
+    """
+    Muestra los personajes con mayor poder.
+    
+    Args:
+        matriz_personajes (list): Matriz principal de personajes.
+    """
+    if len(matriz_personajes) == 0:
+        print(" La matriz está vacía. Primero debe crear o cargar los personajes.")
+        return 
+
+    mas_poderosos = 0
+    personajes_mas_poderosos = []
+
+    for personaje in matriz_personajes:
+        poder = personaje[4]
+
+        if poder > mas_poderosos:
+            mas_poderosos = poder
+            personajes_mas_poderosos = [personaje]
+        elif poder == mas_poderosos:
+            personajes_mas_poderosos.append(personaje) 
+
+    print(" Personajes más poderosos ")
+    print("-----------------")
+    for personaje in personajes_mas_poderosos:
+        mostrar_personaje(personaje)
+    print(f"Hay {len(personajes_mas_poderosos)} personajes con {mas_poderosos} puntos de poder.")
+    
+    
+def mostrar_personajes_con_mas_inteligencia(matriz_personajes: list) -> None:
+    """
+    Muestra los personajes con mayor inteligencia.
+    
+    Args:
+        matriz_personajes (list): Matriz principal de personajes.
+    """
+    if len(matriz_personajes) == 0:
+        print(" La matriz está vacía. Primero debe crear o cargar los personajes.")
+        return None
+
+    mas_inteligentes = 0
+    personajes_mas_inteligentes = []
+
+    for personaje in matriz_personajes:
+        inteligencia = personaje[5]
+
+        if inteligencia > mas_inteligentes:
+            # De encontrar un personaje con mayor inteligencia,
+            # se reinicia la lista y se actualiza el valor máximo.
+            mas_inteligentes = inteligencia
+            personajes_mas_inteligentes = [personaje]
+        elif inteligencia == mas_inteligentes:
+            personajes_mas_inteligentes.append(personaje) 
+
+    print(" Personajes más inteligentes ")
+    print("-----------------")
+    for personaje in personajes_mas_inteligentes:
+        mostrar_personaje(personaje)
+    print(f"Hay {len(personajes_mas_inteligentes)} personajes con {mas_inteligentes} puntos de inteligencia.")
+
+def filtrar_promedios_velocidad(matriz_personajes: list) -> None:
+    """
+    Calcula el promedio de velocidad de los personajes y muestra aquellos cuya velocidad sea menor al promedio.
+
+    Args:
+        matriz_personajes (list): Matriz principal de personajes.
+
+    returns:
+        None
+    """
+    limpiar_pantalla()
+    promedio_velocidad = calcular_promedios(matriz_personajes, 6)
+
+    contador = 0
+    for personaje in matriz_personajes:
+        if personaje[6] < promedio_velocidad:
+            mostrar_personaje(personaje)
+            contador += 1
+
+    print(f"Hay {contador} personajes con velocidad menor al promedio.")
+    print(f"El promedio de velocidad de los personajes es: {promedio_velocidad}")
+    
+def filtrar_no_binarios(matriz_personajes: list) -> list:
+    """
+    Devuelve una nueva matriz con todos los personajes de género No-Binario.
+    """
+    limpiar_pantalla()
+    matriz_no_binarios = filtrar_matrices_general(matriz_personajes, 3, "No-Binario")
+    for matriz_no_binarios in matriz_personajes[3] == "No-Binario":
+        if len(matriz_no_binarios) == 0:
+            print(" No hay personajes No-Binarios en la matriz.")
+        else:
+            print(" Personajes No-Binarios encontrados:")
+            print("-----------------")
+        for personaje in matriz_no_binarios:
+            mostrar_personaje(personaje)
+        print(f"Total: {len(matriz_no_binarios)} personajes No-Binarios.\n")
+
+    return matriz_no_binarios
+# La podes hacer tipo filtrar género
+# Y de parámetros le das la matriz, el indice columna en el que están los géneros, y el género a filtrar
+# Y le haces un for que recorra la matriz en los indices_fila, en el range del len de matriz[indice_col]
+# Y te devuelve una nueva matriz con los personajes de ese género
+# Y ahí haces
+# Dato_obtenido = matriz[indice_col][indice_fila]
+# If genero in dato_obtenido:
+# Personaje= una lista con los datos del personaje 
+# Matriz_filtrada.append(personaje)
+
+def filtrar_mas_veloces_genero_no_binario(matriz_no_binario: list) -> None:
+    """
+    Filtrar/buscar en la matriz todos los personajes de género No-Binario y mostrar aquellos cuya velocidad sea la mayor.
+
+    Args:
+        matriz_no_binario (list): Matriz principal de personajes no binarios.
+
+    returns:
+        None
+    """
+    limpiar_pantalla()
+    if len(matriz_no_binario) == 0:
+        print(" La matriz está vacía. Primero debe crear o cargar los personajes.")
+        return None
+
+    mas_veloces = 0
+    mas_veloces_no_binarios = []
+
+    for personaje in matriz_no_binario:
+        velocidad = personaje[6]
+
+        if velocidad > mas_veloces:
+            # De encontrar un personaje con mayor velocidad,
+            # se reinicia la lista y se actualiza el valor máximo.
+            mas_veloces = velocidad
+            mas_veloces_no_binarios = [personaje]
+        elif velocidad == mas_veloces:
+            mas_veloces_no_binarios.append(personaje) 
+
+    print(" Personajes No-Binarios más veloces ")
+    print("-----------------")
+    for personaje in mas_veloces_no_binarios:
+        mostrar_personaje(personaje)
+    print(f"Hay {len(mas_veloces_no_binarios)} personajes No-Binarios con {mas_veloces} puntos de velocidad.")
