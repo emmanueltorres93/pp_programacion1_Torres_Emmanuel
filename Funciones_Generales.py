@@ -110,20 +110,24 @@ def calcular_promedios(matriz: list, indice:int) -> float:
         total += personaje[indice]
     promedio = total / len(matriz)
     return promedio
-def filtrar_matrices_general(matriz: list, indice: list, valor: int) -> list:
+def filtrar_matrices_general(matriz: list, indice: int, valor) -> list:
     """
     Filtra los personajes de una matriz en base a un valor en una columna específica.
-    
-    Args:
-        matriz (list): Matriz principal de personajes.
-        indice (int): Índice de la columna de la cual se filtrarán los personajes.
-        valor (int): Valor a filtrar.
-    
-    Returns:
-        list: Matriz filtrada. 
     """
     matriz_filtrada = []
+
     for personaje in matriz:
-        if personaje[indice] == valor:
+        dato = personaje[indice]
+        if isinstance(dato, (int, float)):
+            try:
+                valor_convertido = float(valor)
+            except ValueError:
+                continue  #esto salta al siguiente personaje si el valor no puede ser convertido a float
+        else:
+            valor_convertido = str(valor).lower()
+            dato = str(dato).lower()
+
+        if dato == valor_convertido:
             matriz_filtrada.append(personaje)
+
     return matriz_filtrada

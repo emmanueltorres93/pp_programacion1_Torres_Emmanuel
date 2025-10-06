@@ -49,21 +49,36 @@ def main():
             filtrar_promedios_velocidad(matriz_personajes)
             
         elif opcion == 11:
-            pass
+            mostrar_personajes_poder_inferior_saiyan(matriz_personajes)
 
         elif opcion == 12:
-            filtrar_mas_veloces_genero_no_binario(matriz_personajes)
+            matriz_no_binario = filtrar_no_binarios(matriz_personajes)
+            filtrar_mas_veloces_genero_no_binario(matriz_no_binario)
 
         elif opcion == 13:
-            pass
+            filtrar_promedio_inteligencia_y_poder_raza_androide(matriz_personajes)
 
         elif opcion == 14:
-            pass
-
+            matriz_kryptonian = filtrar_raza_kryptonian(matriz_personajes)
+            matriz_no_kryptonian = filtrar_no_kryptonian(matriz_personajes)
+            mostrar_info_no_kryptonian_mayor_igual_poder_kryptonian(
+            matriz_no_kryptonian,
+            matriz_kryptonian
+            )
         elif opcion == 15:
             pass
 
         elif opcion == 16:
+            pass
+        elif opcion == 17:
+            pass
+        elif opcion == 18:
+            pass
+        elif opcion == 19:
+            pass
+        elif opcion == 20:
+            pass
+        elif opcion == 21:
             pass
 
         elif opcion == 22:

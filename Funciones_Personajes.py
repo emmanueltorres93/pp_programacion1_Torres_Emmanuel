@@ -374,33 +374,48 @@ def filtrar_promedios_velocidad(matriz_personajes: list) -> None:
     print(f"Hay {contador} personajes con velocidad menor al promedio.")
     print(f"El promedio de velocidad de los personajes es: {promedio_velocidad}")
     
+def mostrar_personajes_poder_inferior_saiyan(matriz_personajes: list) -> None:
+    """
+    Muestra los personajes cuyo poder no supera al poder del Saiyan de menos poder.
+    """
+    limpiar_pantalla()
+    matriz_saiyan = filtrar_matrices_general(matriz_personajes, 2, "Saiyan")
+
+    if len(matriz_saiyan) == 0:
+        print("No hay personajes Saiyan en la matriz.")
+        return
+
+    poder_min_saiyan = min([personaje[4] for personaje in matriz_saiyan])
+
+    print(f"Poder máximo entre los Saiyan: {poder_min_saiyan}")
+    print("Personajes cuyo poder no supera al poder Saiyan:")
+    print("------------------------------------------------")
+
+    contador = 0
+    for personaje in matriz_personajes:
+        if personaje[4] <= poder_min_saiyan:
+            mostrar_personaje(personaje)
+            contador += 1
+
+    print(f"Total: {contador} personajes con poder menor o igual al de los Saiyan.")
 def filtrar_no_binarios(matriz_personajes: list) -> list:
     """
     Devuelve una nueva matriz con todos los personajes de género No-Binario.
     """
     limpiar_pantalla()
+
     matriz_no_binarios = filtrar_matrices_general(matriz_personajes, 3, "No-Binario")
-    for matriz_no_binarios in matriz_personajes[3] == "No-Binario":
-        if len(matriz_no_binarios) == 0:
-            print(" No hay personajes No-Binarios en la matriz.")
-        else:
-            print(" Personajes No-Binarios encontrados:")
-            print("-----------------")
+
+    if len(matriz_no_binarios) == 0:
+        print("No hay personajes No-Binarios en la matriz.")
+    else:
+        print("Personajes No-Binarios encontrados:")
+        print("-----------------")
         for personaje in matriz_no_binarios:
             mostrar_personaje(personaje)
         print(f"Total: {len(matriz_no_binarios)} personajes No-Binarios.\n")
-
+        
     return matriz_no_binarios
-# La podes hacer tipo filtrar género
-# Y de parámetros le das la matriz, el indice columna en el que están los géneros, y el género a filtrar
-# Y le haces un for que recorra la matriz en los indices_fila, en el range del len de matriz[indice_col]
-# Y te devuelve una nueva matriz con los personajes de ese género
-# Y ahí haces
-# Dato_obtenido = matriz[indice_col][indice_fila]
-# If genero in dato_obtenido:
-# Personaje= una lista con los datos del personaje 
-# Matriz_filtrada.append(personaje)
-
 def filtrar_mas_veloces_genero_no_binario(matriz_no_binario: list) -> None:
     """
     Filtrar/buscar en la matriz todos los personajes de género No-Binario y mostrar aquellos cuya velocidad sea la mayor.
@@ -435,3 +450,100 @@ def filtrar_mas_veloces_genero_no_binario(matriz_no_binario: list) -> None:
     for personaje in mas_veloces_no_binarios:
         mostrar_personaje(personaje)
     print(f"Hay {len(mas_veloces_no_binarios)} personajes No-Binarios con {mas_veloces} puntos de velocidad.")
+
+def filtrar_raza_androide(matriz_personajes: list) -> list:
+    """
+    Devuelve una nueva matriz con todos los personajes de raza Androide.
+    """
+    limpiar_pantalla()
+
+    matriz_androide = filtrar_matrices_general(matriz_personajes, 2, "Androide")
+
+    if len(matriz_androide) == 0:
+        print("No hay personajes Androide en la matriz.")
+    else:
+        print("Personajes Androide encontrados:")
+        print("-----------------")
+        for personaje in matriz_androide:
+            mostrar_personaje(personaje)
+        print(f"Total: {len(matriz_androide)} personajes Androide.\n")
+        
+    return matriz_androide
+
+def filtrar_promedio_inteligencia_y_poder_raza_androide(matriz_androide: list) -> None:
+    """
+    Filtrar/buscar en la matriz todos los personajes de raza Androide y mostrar el promedio de inteligencia y poder.
+
+    Args:
+        matriz_androide (list): Matriz principal de personajes Androide.
+
+    returns:
+        None
+    """
+    limpiar_pantalla()
+    if len(matriz_androide) == 0:
+        print(" La matriz está vacía. Primero debe crear o cargar los personajes.")
+        return None
+
+    promedio_inteligencia = calcular_promedios(matriz_androide, 5)
+    promedio_poder = calcular_promedios(matriz_androide, 4)
+    print("")
+    print(f"Promedio de inteligencia es: {promedio_inteligencia} y el promedio de poder es: {promedio_poder} de la raza Androide.")
+    
+def filtrar_raza_kryptonian(matriz_personajes: list) -> list:
+    """
+    Devuelve una nueva matriz con todos los personajes de raza Kryptonian.
+    """
+    limpiar_pantalla()
+
+    matriz_kryptonian = filtrar_matrices_general(matriz_personajes, 2, "Kryptonian")
+
+    for personaje in matriz_kryptonian:
+        if personaje[2] == "Kryptonian":
+            mostrar_personaje(personaje)
+
+    return matriz_kryptonian
+        
+def filtrar_no_kryptonian(matriz_personajes: list) -> list:
+    """
+    Devuelve una nueva matriz con todos los personajes que no sean "Kryptonian".
+    """
+    limpiar_pantalla()
+
+    matriz_no_kryptonian = []
+
+    for personaje in matriz_personajes:
+        if personaje[2] != "Kryptonian":
+            matriz_no_kryptonian.append(personaje)
+    
+    return matriz_no_kryptonian
+def mostrar_info_no_kryptonian_mayor_igual_poder_kryptonian(matriz_no_kryptonian: list, matriz_kryptonian: list) -> None:
+    """
+    Muestra la info de los personajes que no sean raza Kryptonian
+    y tienen un poder mayor o igual al máximo poder de los personajes Kryptonian.
+
+    Args:
+        matriz_no_kryptonian (list): Matriz principal de personajes no Kryptonian.
+        matriz_kryptonian (list): Matriz principal de personajes Kryptonian.
+
+    returns:
+        None
+    """
+    if len(matriz_no_kryptonian) == 0:
+        print("No hay personajes no Kryptonian en la matriz.")
+        return None
+    if len(matriz_kryptonian) == 0:
+        print("No hay personajes Kryptonian en la matriz.")
+        return None
+    poder_max_kryptonian = max([personaje[4] for personaje in matriz_kryptonian])
+    
+    matriz_filtrada = [personaje for personaje in matriz_no_kryptonian if personaje[4] >= poder_max_kryptonian]
+
+    if len(matriz_filtrada) == 0:
+        print("No hay personajes no Kryptonian con un poder mayor o igual al máximo de los Kryptonian.")
+    else:
+        print("Personajes no Kryptonian con un poder mayor o igual al máximo de los Kryptonian:")
+        print("-----------------")
+        for personaje in matriz_filtrada:
+            mostrar_personaje(personaje)
+        print(f"Total: {len(matriz_filtrada)} personajes.")
