@@ -66,16 +66,16 @@ def main():
             matriz_kryptonian
             )
         elif opcion == 15:
-            pass
+            mostrar_stats_no_saiyan_bajo_indice_de_ataque(matriz_personajes)
 
         elif opcion == 16:
-            pass
+            ordenar_por_inteligencia_descendente(matriz_personajes)
         elif opcion == 17:
-            pass
+            ordenar_no_human_por_menos_inteligencia_ascendente(matriz_personajes)
         elif opcion == 18:
-            pass
+            ordenar_no_human_por_mas_poder_descendente(matriz_personajes)
         elif opcion == 19:
-            pass
+            ordenar_por_velocidad_ascendente(matriz_personajes)
         elif opcion == 20:
             pass
         elif opcion == 21:

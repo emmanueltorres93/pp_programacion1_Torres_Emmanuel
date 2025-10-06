@@ -283,13 +283,14 @@ def mostrar_info_saiyan(matriz_personajes:list )-> list:
     """
     
     
-    matriz_personajes = filtrar_matrices_general(matriz_personajes, 2, "Saiyan")
+    matriz_personajes_saiyan = filtrar_matrices_general(matriz_personajes, 2, "Saiyan")
     
 
     for personaje in matriz_personajes:
         if personaje[2] == "Saiyan":
             mostrar_personaje(personaje)
-    
+
+    return matriz_personajes_saiyan
             
 def mostrar_personajes_con_mas_poder(matriz_personajes: list) -> None:
     """
@@ -372,7 +373,7 @@ def filtrar_promedios_velocidad(matriz_personajes: list) -> None:
             contador += 1
 
     print(f"Hay {contador} personajes con velocidad menor al promedio.")
-    print(f"El promedio de velocidad de los personajes es: {promedio_velocidad}")
+    print(f"El promedio de velocidad de los personajes es: {promedio_velocidad:.2f}")
     
 def mostrar_personajes_poder_inferior_saiyan(matriz_personajes: list) -> None:
     """
@@ -488,7 +489,7 @@ def filtrar_promedio_inteligencia_y_poder_raza_androide(matriz_androide: list) -
     promedio_inteligencia = calcular_promedios(matriz_androide, 5)
     promedio_poder = calcular_promedios(matriz_androide, 4)
     print("")
-    print(f"Promedio de inteligencia es: {promedio_inteligencia} y el promedio de poder es: {promedio_poder} de la raza Androide.")
+    print(f"Promedio de inteligencia es: {promedio_inteligencia:.2f} y el promedio de poder es: {promedio_poder:.2f} de la raza Androide.")
     
 def filtrar_raza_kryptonian(matriz_personajes: list) -> list:
     """
@@ -547,3 +548,199 @@ def mostrar_info_no_kryptonian_mayor_igual_poder_kryptonian(matriz_no_kryptonian
         for personaje in matriz_filtrada:
             mostrar_personaje(personaje)
         print(f"Total: {len(matriz_filtrada)} personajes.")
+
+def filtrar_personajes_no_saiyan(matriz_personajes: list) -> list:
+    """
+    Devuelve una nueva matriz con todos los personajes que no sean "Saiyan".
+    """
+    limpiar_pantalla()
+
+    matriz_no_saiyan = []
+
+    for personaje in matriz_personajes:
+        if personaje[2] != "Saiyan":
+            matriz_no_saiyan.append(personaje)
+
+    return matriz_no_saiyan
+
+def calcular_promedios_total_saiyan(matriz_personajes: list) -> float:
+    """
+    Calcula el índice de ataque promedio de los personajes Saiyan.
+    Índice de ataque = (poder + inteligencia + velocidad) / 3
+
+    Args:
+        matriz_personajes (list): Matriz principal de personajes.
+
+    returns:
+        float: Indice de ataque promedio de todos los Saiyan.
+    """
+    matriz_saiyan = filtrar_matrices_general(matriz_personajes, 2, "Saiyan")
+    
+    if len(matriz_saiyan) == 0:
+        return 0
+
+    suma_indices = 0
+    for personaje in matriz_saiyan:
+        poder = personaje[4]
+        inteligencia = personaje[5]
+        velocidad = personaje[6]
+        indice_ataque = (poder + inteligencia + velocidad) / 3
+        suma_indices += indice_ataque
+    
+    return suma_indices / len(matriz_saiyan)
+
+def mostrar_stats_no_saiyan_bajo_indice_de_ataque(matriz_personajes: list) -> None:
+    """
+    Muestra las estadísticas de los personajes no Saiyan con un índice de ataque por debajo del ataque Saiyan.
+
+    Args:
+        matriz_personajes (list): Matriz principal de personajes.
+
+    """
+    limpiar_pantalla()
+
+    if len(matriz_personajes) == 0:
+        print(" La matriz está vacía. Primero debe crear o cargar los personajes.")
+        return None
+
+    indice_ataque_saiyan = calcular_promedios_total_saiyan(matriz_personajes)
+
+    if indice_ataque_saiyan == 0:
+        print("No hay personajes Saiyan en la matriz.")
+        return None
+
+    print(f"Indice de ataque promedio de los Saiyan: {indice_ataque_saiyan:.2f} \n")
+    print("Personajes no Saiyan con un indice de ataque por debajo del ataque Saiyan:")
+    print("-----------------")
+    
+    
+
+    total_no_saiyan = 0
+    for personaje in matriz_personajes:
+        if personaje[2] != "Saiyan":
+            poder = personaje[4]
+            inteligencia = personaje[5]
+            velocidad = personaje[6]
+            indice_ataque = (poder + inteligencia + velocidad) / 3
+
+            if indice_ataque < indice_ataque_saiyan:
+                mostrar_personaje(personaje)
+                print(f"Indice de ataque: {indice_ataque:.2f}")
+                print("-----------------")
+                total_no_saiyan += 1
+
+    if total_no_saiyan == 0:
+        print("No hay personajes no Saiyan con un indice de ataque por debajo del ataque Saiyan.")
+    else:
+        print(f"Total: {total_no_saiyan} personajes encontrados.")
+
+def ordenar_por_inteligencia_descendente(matriz_personajes: list) -> None:
+    """
+    Ordena y muestra la matriz según inteligencia descendente (mayor a menor).
+    
+    Args:
+        matriz_personajes (list): Matriz principal de personajes.
+    """
+    limpiar_pantalla()
+    
+    if len(matriz_personajes) == 0:
+        print("La matriz está vacía. Primero debe crear o cargar los personajes.")
+        return None
+    
+    for i in range(len(matriz_personajes) - 1):
+        for j in range(len(matriz_personajes) - 1 - i):
+            if matriz_personajes[j][5] < matriz_personajes[j + 1][5]:
+                matriz_personajes[j], matriz_personajes[j + 1] = matriz_personajes[j + 1], matriz_personajes[j]
+    
+    print("Personajes ordenados por inteligencia (descendente):")
+    print("-----------------")
+    mostrar_personajes(matriz_personajes)
+
+def ordenar_no_human_por_menos_inteligencia_ascendente(matriz_personajes: list) -> None:
+    """
+    Filtra personajes que no sean Human y los ordena por inteligencia ascendente (menor a mayor).
+    
+    Args:
+        matriz_personajes (list): Matriz principal de personajes.
+    """
+    limpiar_pantalla()
+    
+    if len(matriz_personajes) == 0:
+        print("La matriz está vacía. Primero debe crear o cargar los personajes.")
+        return None
+    
+    # Filtrar personajes no Human
+    matriz_no_human = []
+    for personaje in matriz_personajes:
+        if "human" not in personaje[2].lower():
+            matriz_no_human.append(personaje)
+    
+    if len(matriz_no_human) == 0:
+        print("No hay personajes no Human en la matriz.")
+        return None
+    
+    # Ordenar usando bubble sort ascendente
+    for i in range(len(matriz_no_human) - 1):
+        for j in range(len(matriz_no_human) - 1 - i):
+            if matriz_no_human[j][5] > matriz_no_human[j + 1][5]:
+                matriz_no_human[j], matriz_no_human[j + 1] = matriz_no_human[j + 1], matriz_no_human[j]
+    
+    print("Personajes No-Human ordenados por inteligencia (ascendente):")
+    print("-----------------")
+    mostrar_personajes(matriz_no_human)
+
+def ordenar_no_human_por_mas_poder_descendente(matriz_personajes: list) -> None:
+    """
+    Filtra personajes que no sean Human y los ordena por poder descendente (mayor a menor).
+    
+    Args:
+        matriz_personajes (list): Matriz principal de personajes.
+    """
+    limpiar_pantalla()
+    
+    if len(matriz_personajes) == 0:
+        print("La matriz está vacía. Primero debe crear o cargar los personajes.")
+        return
+    
+    # Filtrar personajes no Human
+    matriz_no_human = []
+    for personaje in matriz_personajes:
+        if "human" not in personaje[2].lower():
+            matriz_no_human.append(personaje)
+    
+    if len(matriz_no_human) == 0:
+        print("No hay personajes no Human en la matriz.")
+        return None
+    
+    # Ordenar usando bubble sort descendente
+    for i in range(len(matriz_no_human) - 1):
+        for j in range(len(matriz_no_human) - 1 - i):
+            if matriz_no_human[j][4] < matriz_no_human[j + 1][4]:
+                matriz_no_human[j], matriz_no_human[j + 1] = matriz_no_human[j + 1], matriz_no_human[j]
+    
+    print("Personajes No-Human ordenados por poder (descendente):")
+    print("-----------------")
+    mostrar_personajes(matriz_no_human)
+
+def ordenar_por_velocidad_ascendente(matriz_personajes: list) -> None:
+    """
+    Ordena y muestra la matriz según velocidad ascendente (menor a mayor).
+    
+    Args:
+        matriz_personajes (list): Matriz principal de personajes.
+    """
+    limpiar_pantalla()
+    
+    if len(matriz_personajes) == 0:
+        print("La matriz está vacía. Primero debe crear o cargar los personajes.")
+        return None
+    
+    # Ordenar usando bubble sort ascendente
+    for i in range(len(matriz_personajes) - 1):
+        for j in range(len(matriz_personajes) - 1 - i):
+            if matriz_personajes[j][6] > matriz_personajes[j + 1][6]:
+                matriz_personajes[j], matriz_personajes[j + 1] = matriz_personajes[j + 1], matriz_personajes[j]
+    
+    print("Personajes ordenados por velocidad (ascendente):")
+    print("-----------------")
+    mostrar_personajes(matriz_personajes)
